@@ -4,6 +4,42 @@ const express = require('express')
 const app = express()
 const port = 3000
 
+const githubData = {
+"login": "Neev213",
+"id": 183749879,
+"node_id": "U_kgDOCvPM9w",
+"avatar_url": "https://avatars.githubusercontent.com/u/183749879?v=4",
+"gravatar_id": "",
+"url": "https://api.github.com/users/Neev213",
+"html_url": "https://github.com/Neev213",
+"followers_url": "https://api.github.com/users/Neev213/followers",
+"following_url": "https://api.github.com/users/Neev213/following{/other_user}",
+"gists_url": "https://api.github.com/users/Neev213/gists{/gist_id}",
+"starred_url": "https://api.github.com/users/Neev213/starred{/owner}{/repo}",
+"subscriptions_url": "https://api.github.com/users/Neev213/subscriptions",
+"organizations_url": "https://api.github.com/users/Neev213/orgs",
+"repos_url": "https://api.github.com/users/Neev213/repos",
+"events_url": "https://api.github.com/users/Neev213/events{/privacy}",
+"received_events_url": "https://api.github.com/users/Neev213/received_events",
+"type": "User",
+"user_view_type": "public",
+"site_admin": false,
+"name": "Neev Soni",
+"company": null,
+"blog": "",
+"location": null,
+"email": null,
+"hireable": null,
+"bio": null,
+"twitter_username": null,
+"public_repos": 1,
+"public_gists": 0,
+"followers": 1,
+"following": 1,
+"created_at": "2024-10-03T16:54:15Z",
+"updated_at": "2026-03-24T19:54:06Z"
+}
+
 app.get('/', (req, res) => {
     res.send('Hello World!')
 })
@@ -14,6 +50,10 @@ app.get('/twitter', (req, res) => {
 
 app.get('/login', (req, res) => {
     res.send('<h1> please login at chai aur code </h1>')
+})
+
+app.get('/github', (req, res) => {
+    res.json(githubData)
 })
 
 app.listen(process.env.PORT, () => {
